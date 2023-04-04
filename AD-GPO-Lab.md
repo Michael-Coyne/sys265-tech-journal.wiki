@@ -1,0 +1,7 @@
+To create the organizational unit called software deploy I ran the following in powershell: New-ADOrganizationalUnit -Name "software deploy" -Path "DC=michael,DC=local" 
+
+To remove the test OU I ran the following: Remove-ADOrganizationalUnit -Identity "OU=Test OU,DC=michael,DC=local"
+
+To move items I used two different ways. One way was making an mgmt share in ADDS through file and storage services and I put the share path to C:\. After making the share I put the putty installer in the shared folder and that made the putty available from the mgmt01 and network tabs in file explorer. The putty installer was then made available under the network tab for all computers on the network. Another way I moved putty was with a group policy organization. To do this I went to my previously made software deploy GPO and added a new software installation to the GPO and added the putty installer as the software to be deployed. After that I ran gpupdate /force which applies the settings. Like with the share the GPO will apply to users on the network so anybody that was part of the GPO automatically had putty installed.
+
+To look through the eventlog I ran Get-EventLog -ListName Application in powershell and looked at the logs from there
